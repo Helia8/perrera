@@ -1,0 +1,65 @@
+[gd_scene load_steps=7 format=3 uid="uid://cenemy2dd001"]
+
+[ext_resource type="Script" path="res://scripts/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/combat/attack_controller.gd" id="2_atk"]
+[ext_resource type="Script" path="res://scripts/combat/combat_visualizer.gd" id="3_viz"]
+[ext_resource type="Script" path="res://scripts/flow_bar.gd" id="4_flow"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(48, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_contact"]
+size = Vector2(50, 74)
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_enemy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="BodyRect" type="ColorRect" parent="."]
+offset_left = -24.0
+offset_top = -36.0
+offset_right = 24.0
+offset_bottom = 36.0
+color = Color(0.85, 0.25, 0.3, 1)
+
+[node name="ContactArea" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea"]
+shape = SubResource("RectangleShape2D_contact")
+
+[node name="Facing" type="Node2D" parent="."]
+
+[node name="WeaponPivot" type="Node2D" parent="Facing"]
+position = Vector2(20, -14)
+
+[node name="ShaftRect" type="ColorRect" parent="Facing/WeaponPivot"]
+offset_top = -3.5
+offset_right = 50.0
+offset_bottom = 3.5
+color = Color(0.55, 0.4, 0.28, 1)
+
+[node name="HeadRect" type="ColorRect" parent="Facing/WeaponPivot"]
+offset_left = 46.0
+offset_top = -12.0
+offset_right = 70.0
+offset_bottom = 12.0
+color = Color(0.45, 0.45, 0.52, 1)
+
+[node name="AttackController" type="Area2D" parent="Facing"]
+position = Vector2(20, -14)
+collision_layer = 8
+collision_mask = 2
+monitoring = false
+script = ExtResource("2_atk")
+
+[node name="Visualizer" type="Node2D" parent="."]
+script = ExtResource("3_viz")
+
+[node name="FlowBar" type="Node2D" parent="."]
+script = ExtResource("4_flow")

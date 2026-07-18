@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3 uid="uid://cplayer2dd001"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/combat/combat_visualizer.gd" id="2_viz"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(26, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(22, 42)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_parry"]
+radius = 16.0
+height = 60.0
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="BodyRect" type="ColorRect" parent="."]
+offset_left = -13.0
+offset_top = -23.0
+offset_right = 13.0
+offset_bottom = 23.0
+color = Color(0.92, 0.92, 0.95, 1)
+
+[node name="Hurtbox" type="Area2D" parent="." groups=["player_hurtbox"]]
+collision_layer = 2
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="ParryBox" type="Area2D" parent="."]
+position = Vector2(16, 0)
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParryBox"]
+shape = SubResource("CapsuleShape2D_parry")
+
+[node name="ParryShield" type="Node2D" parent="."]
+visible = false
+
+[node name="ShieldRect" type="ColorRect" parent="ParryShield"]
+offset_left = -5.0
+offset_top = -28.0
+offset_right = 5.0
+offset_bottom = 28.0
+color = Color(0.35, 0.9, 1, 1)
+
+[node name="Visualizer" type="Node2D" parent="."]
+script = ExtResource("2_viz")

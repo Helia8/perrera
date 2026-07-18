@@ -1,0 +1,83 @@
+[gd_scene load_steps=7 format=3 uid="uid://cmain2dd00001"]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/rope.gd" id="4_rope"]
+[ext_resource type="PackedScene" uid="uid://cplayer2dd001" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://cenemy2dd001" path="res://scenes/enemy.tscn" id="3_enemy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_horiz"]
+size = Vector2(1152, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vert"]
+size = Vector2(48, 648)
+
+[node name="Main" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.07, 0.07, 0.1, 1)
+
+[node name="Room" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="FloorShape" type="CollisionShape2D" parent="Room"]
+position = Vector2(576, 624)
+shape = SubResource("RectangleShape2D_horiz")
+
+[node name="CeilingShape" type="CollisionShape2D" parent="Room"]
+position = Vector2(576, 24)
+shape = SubResource("RectangleShape2D_horiz")
+
+[node name="LeftWallShape" type="CollisionShape2D" parent="Room"]
+position = Vector2(24, 324)
+shape = SubResource("RectangleShape2D_vert")
+
+[node name="RightWallShape" type="CollisionShape2D" parent="Room"]
+position = Vector2(1128, 324)
+shape = SubResource("RectangleShape2D_vert")
+
+[node name="FloorRect" type="ColorRect" parent="Room"]
+offset_top = 600.0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.22, 0.22, 0.28, 1)
+
+[node name="CeilingRect" type="ColorRect" parent="Room"]
+offset_right = 1152.0
+offset_bottom = 48.0
+color = Color(0.22, 0.22, 0.28, 1)
+
+[node name="LeftWallRect" type="ColorRect" parent="Room"]
+offset_right = 48.0
+offset_bottom = 648.0
+color = Color(0.22, 0.22, 0.28, 1)
+
+[node name="RightWallRect" type="ColorRect" parent="Room"]
+offset_left = 1104.0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.22, 0.22, 0.28, 1)
+
+[node name="Rope" type="Node2D" parent="."]
+position = Vector2(576, 406)
+script = ExtResource("4_rope")
+half_length = 516.0
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(300, 577)
+
+[node name="Enemy" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(800, 564)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("1_hud")
+
+[node name="HintLabel" type="Label" parent="HUD"]
+offset_left = 60.0
+offset_top = 606.0
+offset_right = 1100.0
+offset_bottom = 634.0
+
+modulate = Color(1, 1, 1, 0.45)
